@@ -1,7 +1,7 @@
 The error reporting is quite simple. It works using a singleton, where you call methods such as `reportError`,`logInfo`,etc..
 When in debug mode, it shows the file & line where the error happened, this is quite useful for debugging, because sometimes you can have 2 error that are exactly the same, but come from different sources.
 
-A Set of macro exist to easily report errors in a non verbose way, `see Moonshot/src/Moonshot/Common/Errors/Errors.h`
+A Set of macro exist to easily report errors in a non verbose way, see ` Moonshot/src/Moonshot/Common/Errors/Errors.h`
 
 
 
