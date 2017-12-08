@@ -26,7 +26,12 @@ This function will return a FVal with a sample value of the type requested. If y
 
 # Types
 ## General comments & typing discipline.
+
+Here's a small table !
+![](https://i.imgur.com/xluq2OY.png)
+
 (tba)
+
 ## Typecast system
 (tba)
 ## Runtime Expression Evaluation
