@@ -2,8 +2,7 @@
 The **FValue** or **FVal** for short, works like this : 
 
 `// Alias for a variant holding every type possible in the interpreter.` <br>
-`typedef void* FVAL_NULLTYPE;`
-
+`typedef void* FVAL_NULLTYPE; // This is used to represent the "void" state of a variant.`
 `typedef std::variant<FVAL_NULLTYPE,int, float, char, std::string, bool, Moonshot::var::varattr> FVal;`
 
 With it,I added a few helper functions and defines.
