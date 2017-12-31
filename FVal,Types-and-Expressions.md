@@ -1,8 +1,9 @@
 # FVal 
 The **FValue** or **FVal** for short, works like this : 
 
-`// Alias for a variant holding every type possible in the interpreter.`<br>
-`typedef std::variant<int, float, char, std::string, bool> FVal;`
+`// Alias for a variant holding every type possible in the interpreter.`
+`typedef void* FVAL_NULLTYPE;`
+`typedef std::variant<FVAL_NULLTYPE,int, float, char, std::string, bool, Moonshot::var::varattr> FVal;`
 
 With it,I added a few helper functions and defines.
 
@@ -10,11 +11,15 @@ To represent the invalid state: <br>
 `#define invalid_index std::numeric_limits<std::size_t>::max()`
 
 To check the type of a FVal with its index. <br>
-`#define fval_int 0`
-`#define fval_float 1`
-`#define fval_char 2`
-`#define fval_str 3`
-`#define fval_bool 4`
+`// for the invalid_index state, used as an "error" index`
+`static constexpr std::size_t invalid_index = std::numeric_limits<std::size_t>::max();`
+`static constexpr std::size_t fval_void = 0;`
+`static constexpr std::size_t fval_int = 1;`
+`static constexpr std::size_t fval_float = 2;`
+`static constexpr std::size_t fval_char = 3;`
+`static constexpr std::size_t fval_str = 4;`
+`static constexpr std::size_t fval_bool = 5;`
+`static constexpr std::size_t fval_vattr = 6;`
 
 
 To "dump" a FVal's content: <br>
@@ -26,11 +31,13 @@ This function will return a FVal with a sample value of the type requested. If y
 
 # Types
 ## General comments & typing discipline.
+The type discipline is quite static-strong oriented. Every type is known at compile time, and variable's type can not be changed later.
 
-Here's a small table !
-![](https://i.imgur.com/xluq2OY.png)
+When your perform operations on 2 variables/const/etc. The result's type is the one of the lhs/rhs, depending on which is the largest. This is decided by the function `getBiggest`in Types.(h/cpp).
 
-(tba)
+This is the general rule, but there is a few exceptions : 
+* Comparisons return booleans.
+* Division returns a float.
 
 ## Typecast system
 (tba)
