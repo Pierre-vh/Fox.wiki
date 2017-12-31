@@ -15,4 +15,6 @@ A Set of macro exist to easily report errors in a non verbose way, see ` Moonsho
 
 * **[CRITICAL]** -> Okay. Scary stuff. Theses should never happen in normal use. If you found something that caused a critical error, tell me ! (With a code sample that reproduces the problem)
 
-When you call reportXXX method, the "state" is updated to one of the following : `WARNING ERROR CRITICAL` and the state can be reset to `GOOD` with `resetStatus`. This is never really used outside of tester classes.
+When you call reportXXX method, the "state" is updated to one of the following : `WARNING ERROR CRITICAL` and the state can be reset to `GOOD` with `resetStatus`. This is never really used outside of tester classes. (And you _shouldn't_ reset the error state yourself ! 😄 )
+
+**For now, the whole interpreter doesn't generate particularly meaningful error message. They point the location of the error correctly, but don't provide enough information to solve it easily yourself, and the current solution will not scale well with large files. Reworking that whole part is planned later, because I'm currently focusing on making a complete implementation of the language first**
