@@ -36,12 +36,15 @@ The type discipline is quite static-strong oriented. Every type is known at comp
 
 When your perform operations on 2 variables/const/etc. The result's type is the one of the lhs/rhs, depending on which is the largest. This is decided by the function `getBiggest`in Types.(h/cpp).
 
-This is the general rule, but there is a few exceptions : 
-* Comparisons return booleans.
-* Division returns a float.
+This is the general rule, but there's a few exceptions : 
+* Comparisons return booleans. This is true for OR (||), AND (&&) and the other comparison operators (<=,>,==,etc.)
+* Division returns a float. If you have a statement such as "let foo : int = 4/3;", the result of the division between 4 and 3 is first returned as a float, then converted (silently) to a integer.
 
 ## Typecast system
-(tba)
+Anything can be cast, explicitely (with <expr> as <type>) or implicitely, if one of the following condition are met : 
+* If the base expression returns an arithmetic type (int,char,bool,float) and the goal type is a basic type. (arithmetic types + strings).
+* If the base expression returns a string, and the goal type is a string too. This results in a "pointless" cast.
+
 ## Runtime Expression Evaluation
-(tba)
+(tba - Not fully implemented yet.)
 
