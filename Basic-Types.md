@@ -13,6 +13,6 @@ As a result, the number of operators you can use on string and char are restrict
 * \+ : This operator will perform a "concatenation". It accepts both the string and char as lhs/rhs and will always return a string. Example usages:
 * * `"Hello Worl" + 'd' == "Hello World"`
 * * `'a' + 'b' + 'c' == "abc"`
-* * `"Hello" + ' ' + "World"` == "Hello World"
+* * `"Hello" + ' ' + "World" == "Hello World"`
 * Comparison operators : On strings, the < > <= >= operators will perform a lexicographical comparison. On Chars, they'll compare the unicode values. However, do note that theses operators are currently not encoding aware, so you could get unexpected results with special UTF-8 characters.
 
